@@ -1,0 +1,41 @@
+﻿@model IEnumerable<PracticaBanco.Domain.Entities.Cuenta>
+
+@{
+    ViewData["Title"] = "Listado de Cuentas";
+}
+
+<h2>Cuentas Registradas</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Crear Nueva Cuenta</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Banco</th>
+            <th>Balance</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var cuenta in Model)
+        {
+            <tr>
+                <td>@cuenta.Id</td>
+                <td>@cuenta.Nombre</td>
+                <td>@cuenta.Banco</td>
+                <td>@cuenta.Balance.ToString("C")</td>
+                <td>
+                    <form asp-action="Delete" asp-route-id="@cuenta.Id" method="post"
+                          onsubmit="return confirm('¿Seguro que quieres eliminar esta cuenta?');">
+                        <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<a asp-controller="Transferencia" asp-action="Transferir" class="btn btn-info">Realizar Transferencia</a>

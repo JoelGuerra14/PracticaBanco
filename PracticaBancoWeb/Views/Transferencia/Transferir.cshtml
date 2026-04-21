@@ -1,0 +1,29 @@
+﻿@model PracticaBanco.Application.Dtos.PeticionTransferencia
+
+<h2>Nueva Transferencia</h2>
+
+<form asp-action="Transferir" method="post">
+    <div class="mb-3">
+        <label>Cuenta Origen</label>
+        <select asp-for="CuentaOrigenId" class="form-control">
+            @foreach (var c in ViewBag.Cuentas)
+            {
+                <option value="@c.Id">@c.Nombre (@c.Banco)</option>
+            }
+        </select>
+    </div>
+    <div class="mb-3">
+        <label>Cuenta Destino</label>
+        <select asp-for="CuentaDestinoId" class="form-control">
+            @foreach (var c in ViewBag.Cuentas)
+            {
+                <option value="@c.Id">@c.Nombre (@c.Banco)</option>
+            }
+        </select>
+    </div>
+    <div class="mb-3">
+        <label>Monto</label>
+        <input asp-for="Monto" type="number" step="0.01" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Transferir</button>
+</form>
